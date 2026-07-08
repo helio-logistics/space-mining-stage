@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>太空采矿轨道追踪舞台</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="stage-panel" aria-label="太空采矿轨道和飞行器追踪舞台">
+        <canvas id="stage"></canvas>
+        <div class="hud top-left">
+          <p class="eyebrow">NASA Mission Feed</p>
+          <h1>太空采矿轨道追踪舞台</h1>
+          <div class="source-strip" id="sourceStrip"></div>
+        </div>
+        <div class="hud top-right">
+          <button class="icon-button" id="refreshButton" type="button" title="刷新 NASA 数据" aria-label="刷新 NASA 数据">↻</button>
+          <label class="select-label">
+            <span>追踪</span>
+            <select id="focusSelect"></select>
+          </label>
+          <label class="range-label">
+            <span>速度</span>
+            <input id="speedRange" type="range" min="0" max="100" value="44" />
+          </label>
+        </div>
+        <div class="hud bottom-left">
+          <div class="metric">
+            <span>矿点</span>
+            <strong id="targetCount">--</strong>
+          </div>
+          <div class="metric">
+            <span>飞行器</span>
+            <strong id="craftCount">--</strong>
+          </div>
+          <div class="metric">
+            <span>刷新</span>
+            <strong id="refreshAge">--</strong>
+          </div>
+        </div>
+      </section>
+
+      <aside class="command-panel" aria-label="目标追踪面板">
+        <header>
+          <p class="eyebrow">Mining Dispatch</p>
+          <h2>目标队列</h2>
+        </header>
+        <div class="tabs" role="tablist" aria-label="数据类别">
+          <button class="tab active" data-tab="targets" type="button">矿点</button>
+          <button class="tab" data-tab="craft" type="button">飞行器</button>
+          <button class="tab" data-tab="events" type="button">环境</button>
+        </div>
+        <div class="list" id="entityList"></div>
+        <section class="detail" id="detailPanel"></section>
+      </aside>
+    </main>
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
