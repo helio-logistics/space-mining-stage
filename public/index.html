@@ -1,61 +1,37 @@
-<!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>太空采矿轨道追踪舞台</title>
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <main class="shell">
-      <section class="stage-panel" aria-label="太空采矿轨道和飞行器追踪舞台">
-        <canvas id="stage"></canvas>
-        <div class="hud top-left">
-          <p class="eyebrow">NASA Mission Feed</p>
-          <h1>太空采矿轨道追踪舞台</h1>
-          <div class="source-strip" id="sourceStrip"></div>
-        </div>
-        <div class="hud top-right">
-          <button class="icon-button" id="refreshButton" type="button" title="刷新 NASA 数据" aria-label="刷新 NASA 数据">↻</button>
-          <label class="select-label">
-            <span>追踪</span>
-            <select id="focusSelect"></select>
-          </label>
-          <label class="range-label">
-            <span>速度</span>
-            <input id="speedRange" type="range" min="0" max="100" value="44" />
-          </label>
-        </div>
-        <div class="hud bottom-left">
-          <div class="metric">
-            <span>矿点</span>
-            <strong id="targetCount">--</strong>
-          </div>
-          <div class="metric">
-            <span>飞行器</span>
-            <strong id="craftCount">--</strong>
-          </div>
-          <div class="metric">
-            <span>刷新</span>
-            <strong id="refreshAge">--</strong>
-          </div>
-        </div>
-      </section>
-
-      <aside class="command-panel" aria-label="目标追踪面板">
-        <header>
-          <p class="eyebrow">Mining Dispatch</p>
-          <h2>目标队列</h2>
-        </header>
-        <div class="tabs" role="tablist" aria-label="数据类别">
-          <button class="tab active" data-tab="targets" type="button">矿点</button>
-          <button class="tab" data-tab="craft" type="button">飞行器</button>
-          <button class="tab" data-tab="events" type="button">环境</button>
-        </div>
-        <div class="list" id="entityList"></div>
-        <section class="detail" id="detailPanel"></section>
-      </aside>
-    </main>
-    <script src="./app.js" type="module"></script>
-  </body>
-</html>
+<!doctype html><html lang="zh-CN"><head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#030706"><title>Space Mining Star Map · RE8CH</title>
+  <meta name="description" content="Explore near-Earth asteroids, orbital data and spectral resource proxies in an interactive 3D solar system."><meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://spacemining.re8ch.com/"><link rel="sitemap" type="application/xml" href="https://spacemining.re8ch.com/sitemap.xml">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="RE8CH Space Mining"><meta property="og:title" content="Space Mining Star Map"><meta property="og:description" content="Interactive asteroid orbits and spectral resource proxies."><meta property="og:url" content="https://spacemining.re8ch.com/"><meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"RE8CH Space Mining","url":"https://spacemining.re8ch.com/","applicationCategory":"EducationalApplication","operatingSystem":"Web","description":"Interactive asteroid orbit and space-mining exploration prototype."}</script>
+  <script>try{const p=localStorage.getItem('re8ch-product-theme')||'auto';document.documentElement.dataset.theme=p==='auto'?(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'):p}catch{}</script>
+  <link rel="stylesheet" href="./re8ch-assets/dist/current/re8ch-navigator.css"><link rel="stylesheet" href="./re8ch-assets/dist/current/re8ch-footer.css"><link rel="stylesheet" href="./styles.css">
+  <script type="importmap">{"imports":{"three":"/vendor/three.module.js"}}</script>
+</head><body>
+  <re8ch-navigator product="re8ch" locale="zh-CN" brand="SPACE MINING · RE8CH" home-href="/" sticky="fixed" max-width="1600px" glass-opacity="0.58" language-mode="available" extra-actions='[{"label":{"zh":"RE8CH 官网","en":"RE8CH Home"},"href":"https://re8ch.com/zh/"}]'></re8ch-navigator>
+  <div id="webglFallback" class="fallback" hidden><p class="eyebrow">SAFE MODE</p><h1>WebGL unavailable</h1></div>
+  <main id="experience" class="experience">
+    <canvas id="spaceStage" aria-label="Interactive solar system and asteroid map"></canvas><div class="vignette" aria-hidden="true"></div>
+    <header class="command-bar glass">
+      <div class="live-readout" id="liveReadout"><span class="pulse"></span><span>Connecting</span></div>
+      <div class="search-wrap"><label class="search-box"><span>⌕</span><input id="targetSearch" type="search" aria-label="Search asteroids" data-i18n-placeholder="search" placeholder="搜索小行星" autocomplete="off"><kbd>/</kbd></label><div id="searchResults" class="search-results glass" hidden></div></div>
+      <div class="view-segments" role="group" aria-label="View mode">
+        <button class="view-segment active" data-view="optical" data-i18n="optical">光学</button><button class="view-segment" data-view="ironNickel" data-i18n="iron">铁镍</button><button class="view-segment" data-view="goldPgm" data-i18n="gold">金/铂族</button><button class="view-segment" data-view="rareEarth" data-i18n="rare">稀土</button><button class="view-segment" data-view="hydration" data-i18n="water">含水</button>
+      </div>
+      <button id="sourcesButton" class="round-button" type="button" aria-label="Data and assumptions">i</button>
+    </header>
+    <nav class="mode-rail glass" aria-label="Explore">
+      <button class="mode-button active" data-mode="all" type="button" title="Overview"><span class="mode-icon">◎</span><span data-i18n="overview">总览</span><small id="allCount">--</small></button>
+      <button class="mode-button" data-mode="approaches" type="button" title="Approaches"><span class="mode-icon">↗</span><span data-i18n="approaches">近期接近</span><small id="approachCount">--</small></button>
+      <button class="mode-button" data-mode="featured" type="button" title="Featured"><span class="mode-icon">✦</span><span data-i18n="featured">精选目标</span><small>04</small></button><div class="rail-spacer"></div>
+      <a class="mode-button mission-link" href="/mission.html"><span class="mode-icon">⌁</span><span data-i18n="estimate">方案估价</span></a>
+    </nav>
+    <aside id="detailPanel" class="detail-panel glass" aria-live="polite" hidden></aside>
+    <section class="timeline glass" aria-label="History"><button id="liveButton" class="live-button active" type="button"><i></i><span data-i18n="live">直播</span></button><strong id="simulationDate">--</strong><input id="timeRange" type="range" min="-3650" max="0" value="0" aria-label="History date"><span id="historyLabel" class="history-label" data-i18n="now">当前直播</span></section>
+    <div id="resourceLegend" class="resource-legend glass" hidden><span id="legendMetric">Index</span><div class="color-axis"></div><b>0</b><b>100</b></div>
+    <dialog id="sourcesDialog" class="sources-dialog"><button id="closeSources" class="dialog-close" type="button">×</button><h2 data-i18n="sources">数据与假设</h2><div id="sourceList" class="source-list"></div><p class="dialog-note">Resource colors are spectral proxy indices, not measured element mass fractions.</p></dialog>
+    <div id="loadingScreen" class="loading-screen"><div class="loading-orbit"><i></i><span></span></div><strong>Loading orbital field</strong></div>
+  </main>
+  <re8ch-footer id="re8chFooter" locale="zh-CN" theme="dark" compact="true" max-width="1600px" brand-logo="/re8ch-assets/SVG/logo-invert.svg" product-ids="compocv,anysite,ledger,registry-image,cluster,observable,anycam,phonaid" record-ids="montana-sos,duns,icp,china-credit,linkedin,crunchbase,angellist" records-visible="7"></re8ch-footer>
+  <script src="./re8ch-assets/dist/current/re8ch-navigator.js"></script><script src="./re8ch-assets/dist/current/re8ch-footer.js"></script><script type="module" src="./app.js"></script>
+</body></html>
