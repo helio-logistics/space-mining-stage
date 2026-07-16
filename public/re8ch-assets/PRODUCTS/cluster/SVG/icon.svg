@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="title desc">
+  <title id="title">RE8CH Cluster Icon</title>
+  <desc id="desc">A compact cube cluster mark with linked blue, yellow, red, and green faces.</desc>
+  <defs>
+    <filter id="shadow" x="-12%" y="-12%" width="124%" height="124%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#020617" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)" stroke="#07111f" stroke-linejoin="round" stroke-width="4.5">
+    <path fill="#2563eb" d="M48 9 78 26.5 48 44 18 26.5 48 9Z"/>
+    <path fill="#00b559" d="M48 44 78 26.5 78 62.5 48 80 48 44Z"/>
+    <path fill="#ffd619" d="M18 26.5 48 44 48 80 18 62.5 18 26.5Z"/>
+    <path fill="#f81018" d="M31.5 35 48 44.5 64.5 35 48 25.2 31.5 35Z"/>
+  </g>
+  <g fill="none" stroke="#07111f" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5">
+    <path d="M48 44v36M18 26.5 48 44 78 26.5"/>
+  </g>
+</svg>

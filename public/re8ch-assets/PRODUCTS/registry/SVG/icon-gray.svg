@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="title desc">
+  <title id="title">RE8CH Registry Icon</title>
+  <desc id="desc">RE8CH Registry product mark derived from the blue and yellow security and certification regions of the RE8CH flagship mark.</desc>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(-30 -26) scale(0.145)">
+      <path d="M291 777 L505 413 L571 532 L494 666 Z" fill="#cbd5e1" stroke="none"/>
+      <path d="M516 390 L582 275 L792 638 L657 638 Z" fill="#64748b" stroke="none"/>
+    </g>
+  </g>
+</svg>

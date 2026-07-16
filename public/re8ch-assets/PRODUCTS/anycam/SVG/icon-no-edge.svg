@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="title desc">
+  <title id="title">Anycam / 任意相机 Icon</title>
+  <desc id="desc">Original RE8CH system-symbol camera product mark.</desc>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 36.5Q17 29 24.5 29H34L40 21H56L62 29H71.5Q79 29 79 36.5V69Q79 76 72 76H24Q17 76 17 69Z" stroke="#2287c9" stroke-width="7"/>
+    <path d="M33 29H63" stroke="rgba(17,24,32,.18)" stroke-width="7"/>
+    <circle cx="48" cy="55" r="18" stroke="#2287c9" stroke-width="7"/>
+    <circle cx="48" cy="55" r="7" stroke="#ffd619" stroke-width="7"/>
+    <path d="M27 43H34" stroke="#f81018" stroke-width="7"/>
+    <path d="M65 43H69" stroke="#2287c9" stroke-width="7"/>
+  </g>
+</svg>

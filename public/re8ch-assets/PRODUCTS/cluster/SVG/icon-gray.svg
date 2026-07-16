@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="title desc">
+  <title id="title">RE8CH Cluster Icon</title>
+  <desc id="desc">RE8CH Cluster product mark derived from the yellow and green execution and delivery regions of the RE8CH flagship mark.</desc>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(-17 -30) scale(0.105)">
+      <path d="M291 777 L505 413 L571 532 L494 666 Z" fill="#cbd5e1" stroke="none"/>
+      <path d="M253 844 L574 657 L966 657 L1009 727 L943 834 Q940 844 927 845 L253 845 Z" fill="#64748b" stroke="none"/>
+    </g>
+  </g>
+</svg>
