@@ -1,0 +1,19 @@
+name = "spacemining-re8ch"
+main = "worker.mjs"
+compatibility_date = "2026-07-16"
+
+routes = [
+  { pattern = "spacemining.re8ch.com", custom_domain = true }
+]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "404-page"
+
+[[r2_buckets]]
+binding = "SPACE_MINING_DATA"
+bucket_name = "spacemining-data-global"
+
+[observability]
+enabled = true
