@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07100f">
+  <title>Space Mining Mission Estimate · RE8CH</title>
+  <meta name="description" content="Estimate asteroid transfer, capture, return and commodity-value scenarios with an interactive mission economics calculator."><meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://spacemining.re8ch.com/mission.html"><link rel="sitemap" type="application/xml" href="https://spacemining.re8ch.com/sitemap.xml">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="RE8CH Space Mining"><meta property="og:title" content="Space Mining Mission Estimate"><meta property="og:description" content="Interactive asteroid mission cost and fair-value scenarios."><meta property="og:url" content="https://spacemining.re8ch.com/mission.html"><meta name="twitter:card" content="summary">
+  <script>try{const p=localStorage.getItem('re8ch-product-theme')||'auto';document.documentElement.dataset.theme=p==='auto'?(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'):p}catch{}</script>
+  <link rel="stylesheet" href="./re8ch-assets/dist/current/re8ch-navigator.css"><link rel="stylesheet" href="./re8ch-assets/dist/current/re8ch-footer.css"><link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./mission.css">
+</head><body class="mission-page">
+  <re8ch-navigator product="re8ch" locale="zh-CN" brand="SPACE MINING · RE8CH" home-href="/" sticky="fixed" max-width="1600px" glass-opacity="0.58" language-mode="available" extra-actions='[{"label":{"zh":"RE8CH 官网","en":"RE8CH Home"},"href":"https://re8ch.com/zh/"}]'></re8ch-navigator>
+  <main class="estimate-shell">
+    <header class="estimate-header"><div><p class="eyebrow">SPACE MINING</p><h1 data-i18n="estimate">太空挖矿方案估价</h1></div><button id="assumptionsButton" class="icon-text-button" type="button"><span>ⓘ</span><b data-i18n="sources">数据与假设</b></button></header>
+    <section class="selection-bar" aria-label="Primary assumptions">
+      <label><span data-i18n="target">勘探目标</span><select id="missionTarget"></select></label>
+      <label><span data-i18n="launch">发射产品</span><select id="launchProduct"><option value="rideshare">SpaceX Rideshare / SSO</option><option value="falcon9">Falcon 9</option></select></label>
+      <label><span data-i18n="commodity">商品基准</span><select id="commodity"><option value="gold">Gold</option><option value="pgm">PGM basket</option><option value="heavyRee">Heavy REO</option><option value="iron">Iron</option></select></label>
+      <div id="launchQuote" class="inline-quote"></div>
+    </section>
+    <section class="estimate-grid">
+      <aside class="control-panel surface">
+        <h2 data-i18n="mission">任务参数</h2>
+        <div id="rangeControls" class="range-controls">
+          <div class="range-control" data-control="payloadKg"><div><label data-i18n="payload">出发载荷</label><button class="value-button" data-value-for="payloadKg"></button></div><input id="payloadKg" type="range" min="0" max="1000" aria-label="Outbound payload"></div>
+          <div class="range-control" data-control="ispSeconds"><div><label data-i18n="isp">深空发动机 Isp</label><button class="value-button" data-value-for="ispSeconds"></button></div><input id="ispSeconds" type="range" min="0" max="1000" aria-label="Specific impulse"></div>
+          <details class="cost-details" open><summary><span data-i18n="cost">过程成本预估</span><b id="costSubtotal">—</b></summary>
+            <div class="range-control compact" data-control="spacecraftUsd"><div><label data-i18n="platform">航天器平台</label><button class="value-button" data-value-for="spacecraftUsd"></button></div><input id="spacecraftUsd" aria-label="Spacecraft platform cost" type="range" min="0" max="1000"></div>
+            <div class="range-control compact" data-control="captureUsd"><div><label data-i18n="capture">捕获系统</label><button class="value-button" data-value-for="captureUsd"></button></div><input id="captureUsd" aria-label="Capture system cost" type="range" min="0" max="1000"></div>
+            <div class="range-control compact" data-control="operationsUsd"><div><label data-i18n="operations">任务运营</label><button class="value-button" data-value-for="operationsUsd"></button></div><input id="operationsUsd" aria-label="Mission operations cost" type="range" min="0" max="1000"></div>
+            <div class="range-control compact" data-control="returnUsd"><div><label data-i18n="returnSystem">返航系统</label><button class="value-button" data-value-for="returnUsd"></button></div><input id="returnUsd" aria-label="Return system cost" type="range" min="0" max="1000"></div>
+          </details>
+        </div>
+        <div class="dial-row"><label class="dial-control"><span data-i18n="contingency">预备金</span><div class="dial" id="contingencyDial"><input id="contingencyPct" type="range" min="0" max="100" value="30"><output id="contingencyOutput">30%</output></div></label></div>
+      </aside>
+      <section class="route-panel surface">
+        <header><div><p class="eyebrow" data-i18n="route">传递路线</p><h2 id="routeTitle">Earth → Target → Earth</h2></div></header>
+        <div class="route-stage"><canvas id="routeCanvas" aria-label="Transfer route"></canvas></div>
+        <div class="route-metrics"><div><span data-i18n="travel">单程时间</span><strong id="travelTime">—</strong></div><div><span data-i18n="deltaV">往返 Δv 代理值</span><strong id="deltaV">—</strong></div><div><span data-i18n="propellant">推进剂质量</span><strong id="propellantMass">—</strong></div></div>
+        <div class="cost-table"><div><span>Launch</span><b id="launchStageCost">—</b></div><div><span>Transfer</span><b id="transferStageCost">—</b></div><div><span>Capture + Ops</span><b id="captureStageCost">—</b></div><div><span>Return</span><b id="returnStageCost">—</b></div></div>
+      </section>
+      <aside class="value-panel surface">
+        <h2 data-i18n="fairValue">地面公允价值</h2>
+        <div class="range-control" data-control="priceUsdKg"><div><label data-i18n="price">公允价格</label><button class="value-button" data-value-for="priceUsdKg"></button></div><input id="priceUsdKg" aria-label="Commodity fair value" type="range" min="0" max="1000"></div>
+        <div class="range-control" data-control="oreReturnKg"><div><label data-i18n="oreMass">返航矿石</label><button class="value-button" data-value-for="oreReturnKg"></button></div><input id="oreReturnKg" aria-label="Returned ore mass" type="range" min="0" max="1000"></div>
+        <div class="range-control" data-control="gradePpm"><div><label data-i18n="grade">可回收品位</label><button class="value-button" data-value-for="gradePpm"></button></div><input id="gradePpm" aria-label="Recoverable grade" type="range" min="0" max="1000"></div>
+        <div class="dial-row"><label class="dial-control"><span data-i18n="recovery">提取回收率</span><div class="dial" id="recoveryDial"><input id="recoveryPct" type="range" min="0" max="100" value="70"><output id="recoveryOutput">70%</output></div></label></div>
+        <div class="result-stack"><div><span data-i18n="cost">过程成本预估</span><strong id="totalCost">—</strong></div><div><span data-i18n="recovered">回收商品质量</span><strong id="recoveredMass">—</strong></div><div><span data-i18n="fairValue">地面公允价值</span><strong id="fairValue">—</strong></div></div>
+        <div id="viability" class="viability"><span data-i18n="ratio">价值 / 成本</span><strong>—</strong><small>—</small></div>
+      </aside>
+    </section>
+  </main>
+  <dialog id="numberDialog" class="compact-dialog"><form method="dialog"><h2 data-i18n="exact">输入精确数值</h2><input id="exactValue" type="number"><div><button value="cancel" data-i18n="cancel">取消</button><button id="applyExact" value="default" data-i18n="apply">应用</button></div></form></dialog>
+  <dialog id="assumptionsDialog" class="compact-dialog assumptions-dialog"><form method="dialog"><button class="dialog-x" value="cancel">×</button><h2 data-i18n="sources">数据与假设</h2><p id="priceSource"></p><p>SpaceX public launch prices cover the Earth departure segment. Transfer, capture and return are editable screening assumptions. This is not an investment quote.</p><a href="https://www.spacex.com/rideshare/" target="_blank" rel="noreferrer">SpaceX Rideshare</a><a href="https://pubs.usgs.gov/publication/mcs2026" target="_blank" rel="noreferrer">USGS MCS 2026</a></form></dialog>
+  <re8ch-footer id="re8chFooter" locale="zh-CN" theme="dark" compact="true" max-width="1600px" brand-logo="/re8ch-assets/SVG/logo-invert.svg" product-ids="compocv,anysite,ledger,registry-image,cluster,observable,anycam,phonaid" record-ids="montana-sos,duns,icp,china-credit,linkedin,crunchbase,angellist" records-visible="7"></re8ch-footer>
+  <script src="./re8ch-assets/dist/current/re8ch-navigator.js"></script><script src="./re8ch-assets/dist/current/re8ch-footer.js"></script><script type="module" src="./mission.js"></script>
+</body></html>
