@@ -5,6 +5,18 @@
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
-    "check": "node --check server.mjs && node --check public/app.js"
+    "data:snapshot": "node scripts/snapshot-data.mjs",
+    "deploy:global": "bash scripts/deploy-global.sh",
+    "deploy:china": "npm run data:snapshot && node scripts/deploy-china.mjs",
+    "provision:china-edgeone": "bash scripts/provision-china-edgeone.sh",
+    "seo:indexnow": "node scripts/submit-indexnow.mjs",
+    "seo:google": "node scripts/submit-gsc-sitemap.mjs",
+    "seo:submit": "npm run seo:indexnow && npm run seo:google",
+    "check": "node --check server.mjs && node --check public/app.js && node --check public/scene.js && node --check public/models.js && node --check public/orbit.js && node --check public/economics.js && node --check public/mission.js && node --check public/ui.js",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "cos-nodejs-sdk-v5": "^3.0.0",
+    "three": "^0.180.0"
   }
 }
